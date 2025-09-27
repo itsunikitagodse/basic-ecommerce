@@ -1,0 +1,14 @@
+name: Deploy to AWS
+on: [push]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Configure AWS
+        run: aws configure set aws_access_key_id ${{ secrets.AWS_ACCESS_KEY_ID }}
+      - name: Build & Push Docker
+        run: |
+          docker build -t auth-service ./backend/auth
+          docker tag auth-service:latest <your-ecr-url>/auth-service:latest
+          docker push <your-ecr-url>/auth-service:latest
